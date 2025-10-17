@@ -1,65 +1,65 @@
-🧠 Technical Stack
-Languages & Frameworks
+## Technical Stack
 
-Python 3.10+
+### Languages & Frameworks
+- **Python 3.10+**
+- **Flask / FastAPI** – Backend API
+- **PyTorch** – For LLM fine-tuning / inference
+- **Transformers (Hugging Face)** – For text generation & summarization
+- **Scikit-Learn / SciPy** – For recommendation logic
 
-Flask / FastAPI – Backend API
+---
 
-PyTorch – For LLM fine-tuning / inference
+### Database
+- **PostgreSQL / MongoDB** – For scalable product & user behavior storage
 
-Transformers (Hugging Face) – For text generation & summarization
+---
 
-Scikit-Learn / SciPy – For recommendation logic
+### Frontend (Optional)
+- **React.js / Streamlit** – For interactive product recommendation dashboard
 
-Database
+---
 
-PostgreSQL / MongoDB for scalable product & user behavior storage
+## Core Components
 
-Frontend (Optional)
+### 1. Recommender System
+**Input:**  
+User interactions (views, ratings, purchases) + Product metadata  
 
-React.js / Streamlit for interactive product recommendation dashboard
+**Output:**  
+Top-N recommended products  
 
-🧮 Core Components
-🧩 1. Recommender System
+**Techniques Used:**
+- Cosine Similarity for product vector comparison  
+- Jaccard Index for user-item overlap  
+- Hybrid Ranking combining content and collaborative insights  
 
-Input: User interactions (views, ratings, purchases) + Product metadata
+---
 
-Output: Top-N recommended products
+### 2. LLM-Powered Explanation Engine
+**Goal:**  
+Provide transparent, human-readable justification for recommendations.  
 
-Techniques Used:
+**Prompt Example:**
+> “Explain why product *Wireless Headphones* is recommended to this user based on their purchase of *Bluetooth Speaker* and browsing of *Audio Devices*.”
 
-Cosine Similarity for product vector comparison
+**Models Used:**
+- **OpenAI GPT-4 / GPT-3.5-turbo** – For hosted API calls  
+- **t5-small** – For lightweight summarization tasks  
 
-Jaccard Index for user-item overlap
+---
 
-Hybrid Ranking combining content and collaborative insights
+### 3. Backend API
 
+**Endpoints:**
+| Endpoint | Description |
+|-----------|--------------|
+| `/recommend/<user_id>` | Returns recommended products |
+| `/explain/<user_id>/<product_id>` | Returns LLM explanation |
+| `/feedback` | Collects user feedback for future retraining |
 
+---
 
-💬 2. LLM-Powered Explanation Engine
-
-Goal: Provide transparent, human-readable justification for recommendations.
-
-Prompt Example:
-
-“Explain why product Wireless Headphones is recommended to this user based on their purchase of Bluetooth Speaker and browsing of Audio Devices.”
-
-Models:
-
-OpenAI GPT-4 / GPT-3.5-turbo (for hosted API calls)
-
-t5-small (for lightweight summarization tasks)
-
-
-
-
-
-⚙️ 3. Backend API
-
-Endpoints:
-
-/recommend/<user_id> → Returns recommended products
-
-/explain/<user_id>/<product_id> → Returns LLM explanation
-
-/feedback → Collects user feedback for future retraining
+### Future Enhancements
+- Integrate reinforcement learning for adaptive recommendations  
+- Add multilingual support for global product catalogues  
+- Real-time A/B testing of recommendation strategies  
